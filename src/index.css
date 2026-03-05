@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* ====== Tarjetón: celda base ====== */
+.tc-cell{
+  border: 1px solid #000;
+  background: #fff;
+}
+
+/* altura base de cada tarjeta */
+.tc-inner{
+  height: 185px;
+  display: flex;
+}
+
+/* ✅ Celda vacía: que no pinte NADA */
+.tc-cell-empty,
+.tc-cell-empty .tc-inner{
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* ====== Layout card ====== */
+.tc-card{ width: 100%; }
+
+/* contenedor scroll para móviles */
+.tarjeton-scroll{
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ✅ Tablero: separación entre filas y entre columnas */
+.tc-board{
+  min-width: 820px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 10px;
+  row-gap: 10px;
+  background: #fff;
+}
+
+/* ====== Zona izquierda (título + logo) ====== */
+.tc-left{
+  width: 170px;      /* IMPORTANTE: se usa en cálculos del overlay */
+  border-right: 0;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tc-title{
+  font-size: 10px;
+  letter-spacing: 0.2px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tc-logoWrap{
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.tc-logoBtn{
+  position: relative;
+  width: 110px;
+  height: 70px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.tc-logo{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tc-logoPh{
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(0,0,0,.18);
+}
+
+.tc-pref{
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* ====== Derecha (cuadrícula de números) ====== */
+.tc-right{
+  flex: 1;
+  padding: 4px 6px 6px 6px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.tc-numGrid{
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0;
+  border: 1px solid rgba(0,0,0,.18);
+}
+
+.tc-numCell{
+  height: 16px;
+  border-right: 1px solid rgba(0,0,0,.18);
+  border-bottom: 1px solid rgba(0,0,0,.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  background: #fff;
+  position: relative;
+}
+
+.tc-numCell--btn{
+  cursor: pointer;
+  user-select: none;
+  padding: 0;
+}
+
+.tc-numCell--btn:hover{
+  background: rgba(0,0,0,.03);
+}
+
+.tc-numGrid > .tc-numCell:nth-child(12n){
+  border-right: 0;
+}
+
+/* ====== No preferente ====== */
+.tc-noNums{
+  width: 100%;
+  height: 100%;
+}
+
+/* ====== Voto en blanco ====== */
+.tc-blank{
+  padding: 18px;
+  align-items: center;
+  justify-content: flex-start;
+}
+.tc-blankText{
+  font-size: 44px;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+/* ===================================================================== */
+/* =========================  GUÍA PEDAGÓGICA  ========================== */
+/*  Anclada a elementos reales (logo y número 3) => NO se descuadra        */
+/* ===================================================================== */
+
+.tc-card--rel { position: relative; }
+
+/* Marco amarillo grande + step */
+.tc-guideCard::after{
+  content:"";
+  position:absolute;
+  inset: 0;
+  border: 3px solid #facc15;
+  pointer-events:none;
+  z-index: 20;
+  box-shadow: 0 0 0 2px rgba(0,0,0,.10) inset;
+}
+
+/* Badge superior (#3↓) usando el span con data-step */
+.tc-guideCard .tc-guideStepData{
+  position:absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  z-index: 25;
+  pointer-events:none;
+}
+.tc-guideCard .tc-guideStepData::before{
+  content: attr(data-step);
+  display:inline-block;
+  background:#b91c1c;
+  color:#fff;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  letter-spacing: .3px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.12);
+}
+
+/* ===================== */
+/* Resaltado LOGO (Marca aquí) */
+/* ===================== */
+.tc-guideLogo{
+  outline: 3px solid #facc15;
+  outline-offset: -4px;
+}
+
+/* etiqueta "Marca aquí" */
+.tc-guideLogo::before{
+  content:"Marca aquí";
+  position:absolute;
+  left: 15px;
+  top: -34px;
+  background:#b91c1c;
+  color:#fff;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(0,0,0,.12);
+  z-index: 30;
+}
+
+/* flecha hacia el logo */
+.tc-guideLogo::after{
+  content:"↓";
+  position:absolute;
+  left: 50px;
+  top: -14px;
+  color:#b91c1c;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  z-index: 30;
+}
+
+/* ===================== */
+/* Resaltado NUMERO 3 (Selecciona 3) */
+/* ===================== */
+.tc-guideNum{
+  outline: 3px solid #facc15;
+  outline-offset: -2px;
+  z-index: 5;              /* sobre la grilla */
+}
+
+/* etiqueta "Selecciona 3" */
+.tc-guideNum::before{
+  content:"Selecciona 3";
+  position:absolute;
+  left: 50%;
+  top: -32px;
+  transform: translateX(-50%);
+  background:#b91c1c;
+  color:#fff;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(0,0,0,.12);
+  z-index: 30;
+}
+
+/* flecha hacia el 3 */
+.tc-guideNum::after{
+  content:"↓";
+  position:absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  color:#b91c1c;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  z-index: 30;
+}
